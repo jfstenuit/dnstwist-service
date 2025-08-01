@@ -1,0 +1,15 @@
+[Unit]
+Description=dnstwist background scan worker
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/apis/dnstwist-service
+ExecStart=/usr/bin/python3 /srv/apis/dnstwist-service/dnstwist-api.py
+EnvironmentFile=/srv/apis/dnstwist-service/.env
+Restart=on-failure
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

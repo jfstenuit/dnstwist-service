@@ -1,0 +1,15 @@
+[Unit]
+Description=dnstwist FastAPI Web API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/apis/dnstwist-service
+ExecStart=/usr/bin/uvicorn dnstwist-api:app --host 127.0.0.1 --port 8001
+EnvironmentFile=/srv/apis/dnstwist-service/.env
+Restart=on-failure
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target
